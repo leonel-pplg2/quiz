@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">Battle Quiz</div>
+            <div id="navMenu" class="nav-menu hidden">
+                <button id="btnQuizNav" class="nav-item">Kuis</button>
+                <button id="btnProfileNav" class="nav-item">Profil</button>
+                <button id="btnLeaderboardNav" class="nav-item">Leaderboard</button>
+                <button id="btnAdminNav" class="nav-item hidden">Admin</button>
+            </div>
+            <div id="accountPanel" class="account-panel hidden">
+                <span id="userLabel"></span>
+                <div id="userAvatar" class="avatar-badge">👤</div>
+                <span id="currentRole" class="badge"></span>
+                <button id="logoutBtn" class="ghost-btn">Logout</button>
+            </div>
+        </header>
+        <main class="container">
+            <section id="login-box" class="card">
+                <div class="card-header">
+                    <div>
+                        <h1>Login</h1>
+                        <p>Masuk sebagai user atau admin.</p>
+                    </div>
+                    <span class="badge premium">Akses Premium</span>
+                </div>
+                <form id="loginForm" class="form-grid">
+                    <label>
+                        <span>Metode Login</span>
+                        <select id="loginMethod">
+                            <option value="normal">Username / Password</option>
+                            <option value="google">Google</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Username / Email</span>
+                        <input id="username" type="text" placeholder="admin atau user" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input id="password" type="password" required>
+                    </label>
+                    <label>
+                        <span>Peran</span>
+                        <select id="role">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </label>
+                    <p id="loginMethodMessage" class="hint">Admin: admin / admin123 · User: user / user123</p>
+                    <div class="button-row">
+                        <button type="submit" class="primary-btn">Masuk</button>
+                        <button type="button" id="goToRegister" class="secondary-btn">Buat Akun Baru</button>
+                        <button type="button" id="goToReset" class="ghost-btn">Reset Password</button>
+                    </div>
+                </form>
+            </section>
+            <section id="register-box" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h1>Daftar Akun</h1>
+                        <p>Buat akun baru untuk mulai bermain.</p>
+                    </div>
+                    <span class="badge">Gratis</span>
+                </div>
+                <form id="registerForm" class="form-grid">
+                    <label><span>Username</span><input id="registerUsername" type="text" required></label>
+                    <label><span>Email</span><input id="registerEmail" type="email" required></label>
+                    <label><span>Password</span><input id="registerPassword" type="password" required></label>
+                    <label><span>Konfirmasi Password</span><input id="registerConfirm" type="password" required></label>
+                    <label>
+                        <span>Pilih Avatar</span>
+                        <select id="avatarSelect">
+                            <option value="👾">👾 Monster</option>
+                            <option value="🦄">🦄 Unikorn</option>
+                            <option value="🧠">🧠 Pintar</option>
+                            <option value="🚀">🚀 Peluncur</option>
+                            <option value="👤">👤 Default</option>
+                        </select>
+                    </label>
+                    <div class="button-row">
+                        <button type="submit" class="primary-btn">Daftar</button>
+                        <button type="button" id="backToLogin" class="ghost-btn">Kembali ke Login</button>
+                    </div>
+                </form>
+            </section>
+            <section id="reset-box" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h1>Reset Password</h1>
+                        <p>Masukkan email dan password baru.</p>
+                    </div>
+                    <span class="badge admin-badge">Aman</span>
+                </div>
+                <form id="resetForm" class="form-grid">
+                    <label><span>Email</span><input id="resetEmail" type="email" required></label>
+                    <label><span>Password Baru</span><input id="resetPassword" type="password" required></label>
+                    <label><span>Konfirmasi Password</span><input id="resetConfirm" type="password" required></label>
+                    <div class="button-row">
+                        <button type="submit" class="primary-btn">Simpan</button>
+                        <button type="button" id="backToLoginFromReset" class="ghost-btn">Kembali</button>
+                    </div>
+                </form>
+            </section>
+            <section id="quiz-box" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h1>Battle Quiz</h1>
+                        <p>Latihan logika, matematika, dan pengetahuan umum.</p>
+                    </div>
+                    <span id="questionDifficulty" class="badge difficulty">Mudah</span>
+                </div>
+                <div class="quiz-content">
+                    <div class="status-panel">
+                        <span id="questionProgress">Soal 1 / 1</span>
+                    </div>
+                    <div class="question-card">
+                        <h2 id="question">Pertanyaan akan tampil di sini</h2>
+                        <img id="questionImage" class="question-image hidden" src="" alt="Gambar Soal">
+                        <div id="answers" class="form-grid"></div>
+                    </div>
+                    <div class="button-row">
+                        <button id="nextBtn" type="button" class="primary-btn hidden">Soal Selanjutnya</button>
+                    </div>
+                </div>
+                <div id="resultMessage" class="result-panel hidden"></div>
+            </section>
+            <section id="profile-box" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h1>Profil Saya</h1>
+                        <p>Statistik poin, level, dan aktivitas kamu.</p>
+                    </div>
+                    <span class="badge">User</span>
+                </div>
+                <div class="profile-grid">
+                    <div id="profileStats"></div>
+                </div>
+                <p id="profileSummary" class="profile-summary"></p>
+            </section>
+            <section id="leaderboard-box" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h1>Leaderboard</h1>
+                        <p>Peringkat pemain terbaik.</p>
+                    </div>
+                    <span class="badge premium">Top Skor</span>
+                </div>
+                <div id="leaderboardList" class="question-list"></div>
+            </section>
+            <section id="admin-box" class="card hidden">
+                <div class="card-header">
+                    <div>
+                        <h1>Panel Admin</h1>
+                        <p>Tambah, ubah, atau hapus soal quiz.</p>
+                    </div>
+                    <span class="badge admin-badge">Admin</span>
+                </div>
+                <div class="question-list" id="questionList"></div>
+                <form id="questionForm" class="form-grid">
+                    <h2 id="formTitle">Tambah Soal Baru</h2>
+                    <label><span>Pertanyaan</span><textarea id="editQuestion" rows="3" required></textarea></label>
+                    <label><span>Jawaban 1</span><input id="answer0" type="text" required></label>
+                    <label><span>Jawaban 2</span><input id="answer1" type="text" required></label>
+                    <label><span>Jawaban 3</span><input id="answer2" type="text" required></label>
+                    <label><span>Jawaban 4</span><input id="answer3" type="text" required></label>
+                    <label><span>Jawaban Benar</span>
+                        <select id="correct">
+                            <option value="0">Jawaban 1</option>
+                            <option value="1">Jawaban 2</option>
+                            <option value="2">Jawaban 3</option>
+                            <option value="3">Jawaban 4</option>
+                        </select>
+                    </label>
+                    <label><span>Tingkat Kesulitan</span>
+                        <select id="difficulty">
+                            <option value="Mudah">Mudah</option>
+                            <option value="Sedang">Sedang</option>
+                            <option value="Logika">Logika</option>
+                        </select>
+                    </label>
+                    <label><span>Upload Foto Soal</span><input id="photoInput" type="file" accept="image/*"></label>
+                    <img id="photoPreview" class="question-image hidden" src="" alt="Preview Foto Soal">
+                    <div class="button-row">
+                        <button type="submit" class="primary-btn">Simpan Soal</button>
+                        <button type="button" id="clearFormBtn" class="ghost-btn">Bersihkan</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
